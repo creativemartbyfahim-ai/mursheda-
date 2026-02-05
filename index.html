@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Mursheda 💛</title>
+
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+    body{
+      background:linear-gradient(135deg,#6dd5ed,#2193b0);
+      min-height:100vh;
+      color:#fff;
+      text-align:center;
+      overflow-x:hidden;
+    }
+    .container{padding:40px 20px}
+    h1{font-size:2.4rem;margin-bottom:20px}
+    p{font-size:1.15rem;line-height:1.6;margin-bottom:25px}
+    input{
+      padding:12px;
+      width:220px;
+      border-radius:25px;
+      border:none;
+      text-align:center;
+      font-size:1rem;
+      margin-bottom:15px;
+    }
+    .btn{
+      padding:12px 30px;
+      border-radius:25px;
+      border:none;
+      background:#fff;
+      color:#2193b0;
+      font-size:1rem;
+      cursor:pointer;
+    }
+    .hidden{display:none}
+    .photos img{
+      width:90%;
+      max-width:300px;
+      border-radius:15px;
+      margin:15px auto;
+      display:block;
+      box-shadow:0 10px 20px rgba(0,0,0,.2);
+    }
+    .footer{margin-top:40px;font-size:1.05rem;opacity:.9}
+    .error{margin-top:10px}
+  </style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+  <div id="lock">
+    <h1>🔐 For Mursheda</h1>
+    <p>A small surprise from your best friend 💛</p>
+    <input type="password" id="pass" placeholder="Enter password">
+    <br>
+    <button class="btn" onclick="checkPass()">Unlock</button>
+    <div class="error" id="error"></div>
+  </div>
+
+  <div id="screen1" class="hidden">
+    <h1>Hey Mursheda 👋</h1>
+    <p>I made something small for you</p>
+    <button class="btn" onclick="openSurprise()">Continue</button>
+  </div>
+
+  <div id="screen2" class="hidden">
+    <h1>Dear Mursheda 🌻</h1>
+    <p>
+      You are one of those friends who make life easier and brighter.<br>
+      Thank you for being supportive, honest, and always being there.<br>
+      I’m really grateful to have you as my best friend 💛
+    </p>
+
+    <div class="photos">
+      <img src="photo1.jpg">
+      <img src="photo2.jpg">
+      <img src="photo3.jpg">
+    </div>
+
+    <div class="footer">
+      With lots of respect — Fahim 🤝
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const correctPassword = "onlymursheda";
+
+  function checkPass(){
+    const input = document.getElementById("pass").value;
+    if(input === correctPassword){
+      document.getElementById("lock").classList.add("hidden");
+      document.getElementById("screen1").classList.remove("hidden");
+    }else{
+      document.getElementById("error").innerText="Only for her 🙂";
+    }
+  }
+
+  function openSurprise(){
+    document.getElementById("screen1").classList.add("hidden");
+    document.getElementById("screen2").classList.remove("hidden");
+    document.getElementById("bgMusic").play();
+  }
+</script>
+
+</body>
+</html>
